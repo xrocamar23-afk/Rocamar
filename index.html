@@ -85,6 +85,16 @@
   .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
   .gal .ph{border-radius:14px;overflow:hidden;aspect-ratio:1/1;font-size:2.4rem}
 
+
+  /* PAGOS */
+  #pagos{padding:46px 0;background:var(--arena)}
+  .pagos{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+  .pago{flex:1 1 240px;background:#fff;border:1px solid #dbe3ec;border-radius:var(--radio);padding:18px 20px;display:flex;align-items:center;gap:14px}
+  .pago .ic{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:700;color:#fff;background:var(--verde)}
+  .pago .ic.btc{background:var(--naranja);font-family:Georgia,serif;font-size:2rem}
+  .pago b{display:block;color:var(--verde-osc)}
+  .pago span{font-size:.88rem;color:var(--gris)}
+
   /* RESERVA */
   #reserva{background:var(--verde-osc);color:#fff}
   #reserva h2{color:#fff}
@@ -201,6 +211,7 @@ const GALERIA = [
       <div><b>✈️</b>Te esperamos en el aeropuerto</div>
       <div><b>🚐</b>Vehículos cómodos y con A/C</div>
       <div><b>🕒</b>Seguimiento de tu vuelo</div>
+      <div><b>💳</b>Aceptamos tarjeta y Bitcoin</div>
       <div><b>🤝</b>Atención en español e inglés</div>
     </div>
   </div>
@@ -230,6 +241,17 @@ const GALERIA = [
       <h2>Momentos en El Salvador</h2>
       <p class="lead">Un vistazo a los lugares que visitarás.</p>
       <div class="gal" id="listaGaleria"></div>
+    </div>
+  </section>
+
+  <section id="pagos">
+    <div class="wrap">
+      <span class="tag">Formas de pago</span>
+      <h2>Paga como prefieras</h2>
+      <div class="pagos">
+        <div class="pago"><div class="ic">💳</div><div><b>Tarjeta de crédito y débito</b><span>Visa y Mastercard</span></div></div>
+        <div class="pago"><div class="ic btc">₿</div><div><b>Bitcoin</b><span>Pago en criptomoneda aceptado</span></div></div>
+      </div>
     </div>
   </section>
 
