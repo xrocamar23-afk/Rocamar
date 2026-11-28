@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transportes Rocamar · Traslados y Tours en El Salvador</title>
-<meta name="description" content="Traslados desde y hacia el Aeropuerto Internacional de El Salvador y tours a los mejores lugares turísticos: Volcán de Santa Ana, Ruta de las Flores, Tour Metropolitano y más.">
+<title>Transportes Rocamar | Airport Transfers & Tours in El Salvador · Traslados y Tours</title>
+<meta name="description" content="Private airport transfers (SAL) and guided tours in El Salvador: San Salvador, El Tunco, Santa Ana Volcano, Ruta de las Flores, Suchitoto. Traslados del aeropuerto y tours privados.">
+<meta name="keywords" content="traslados aeropuerto El Salvador, tours El Salvador, transporte privado San Salvador, tour Volcán de Santa Ana, Ruta de las Flores, El Tunco, Suchitoto, Lago de Coatepeque, airport transfer El Salvador, El Salvador private tours">
+<link rel="canonical" href="https://xrocamar23-afk.github.io/Rocamar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Transportes Rocamar">
+<meta property="og:title" content="Transportes Rocamar | Airport Transfers & Tours in El Salvador · Traslados y Tours">
+<meta property="og:description" content="Private airport transfers (SAL) and guided tours in El Salvador: San Salvador, El Tunco, Santa Ana Volcano, Ruta de las Flores, Suchitoto. Traslados del aeropuerto y tours privados.">
+<meta property="og:url" content="https://xrocamar23-afk.github.io/Rocamar/">
+<meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Lago_de_Coatepeque-El_Salvador.JPG?width=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Transportes Rocamar | Airport Transfers & Tours in El Salvador · Traslados y Tours">
+<meta name="twitter:description" content="Private airport transfers (SAL) and guided tours in El Salvador: San Salvador, El Tunco, Santa Ana Volcano, Ruta de las Flores, Suchitoto. Traslados del aeropuerto y tours privados.">
+<meta name="twitter:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Lago_de_Coatepeque-El_Salvador.JPG?width=1200">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Transportes Rocamar", "url": "https://xrocamar23-afk.github.io/Rocamar/", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lago_de_Coatepeque-El_Salvador.JPG?width=1200", "telephone": "+503 6131 4116", "description": "Private airport transfers (SAL) and guided tours in El Salvador: San Salvador, El Tunco, Santa Ana Volcano, Ruta de las Flores, Suchitoto. Traslados del aeropuerto y tours privados.", "priceRange": "$$", "areaServed": ["San Salvador", "Santa Tecla", "La Libertad", "El Tunco", "El Zonte", "Santa Ana", "Ruta de las Flores", "Suchitoto", "Lago de Coatepeque", "Costa del Sol", "El Salvador"], "availableLanguage": ["Spanish", "English", "French", "Portuguese"], "paymentAccepted": "Credit card, Debit card, Bitcoin", "knowsAbout": ["Airport transfers El Salvador", "Private tours El Salvador"]}</script>
 <style>
   :root{
     --verde:#17497a; --verde-osc:#0d3152; --azul:#1b6ca8; --arena:#eef3f8;
@@ -109,6 +122,7 @@
   footer a{color:#fff}
   .fab{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#053b1d;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
   .langsel{width:auto;padding:5px 8px;border-radius:99px;border:1px solid #c9d6e4;background:#fff;font-size:.85rem;color:var(--gris);cursor:pointer}
+  .tiers{font-size:.82rem;color:var(--gris);margin:8px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -149,16 +163,16 @@ const TRASLADOS = [
 const TOURS = [
   { icono:"🌋", nombre:"Volcán de Santa Ana y Lago de Coatepeque", foto:wm("Cratère du Volcan de Santa Ana, Salvador.jpg"),
     desc:"Caminata guiada hasta el cráter del Ilamatepec con su laguna turquesa y, al bajar, parada en el Lago de Coatepeque para almorzar, relajarte y disfrutar de sus vistas.",
-    duracion:"≈ 9 h", dificultad:"Moderada", incluye:"Transporte · Guía · Entrada al parque", precio:"", c1:"#17497a", c2:"#1b6ca8" },
+    duracion:"≈ 9 h", dificultad:"Moderada", incluye:"Transporte · Guía", tarifas:[150,100,85,75], noEntradas:true, precio:"", c1:"#17497a", c2:"#1b6ca8" },
   { icono:"🌺", nombre:"Ruta de las Flores", foto:wm("Calles de Ataco 1.JPG"),
     desc:"Juayúa, Apaneca, Ataco y Salcoatitán: pueblos coloridos, murales, café, gastronomía y feria de comida.",
-    duracion:"≈ 10 h", dificultad:"Fácil", incluye:"Transporte · Guía", precio:"", c1:"#f08a24", c2:"#e8832a" },
+    duracion:"≈ 10 h", dificultad:"Fácil", incluye:"Transporte · Guía", tarifas:[150,100,85,75], precio:"", c1:"#f08a24", c2:"#e8832a" },
   { icono:"🏙️", nombre:"Tour Metropolitano San Salvador", foto:wm("Catedral Metropolitana de San Salvador, El Salvador.jpg"),
     desc:"Catedral Metropolitana, Palacio Nacional, Teatro Nacional, Plaza Gerardo Barrios, Monumento al Salvador del Mundo y más.",
     duracion:"≈ 4–5 h", dificultad:"Fácil", incluye:"Transporte · Guía", precio:"", c1:"#1b6ca8", c2:"#0d3152" },
   { icono:"🏺", nombre:"Ruta Maya: Joya de Cerén, San Andrés y Tazumal", foto:wm("ES Tazumal 06 2011 2280.jpg"),
     desc:"Recorrido por tres sitios arqueológicos mayas: Joya de Cerén (Patrimonio de la Humanidad), la pirámide de San Andrés y el Tazumal en Chalchuapa.",
-    duracion:"≈ 7–8 h", dificultad:"Fácil", incluye:"Transporte · Guía · Entradas", precio:"", c1:"#0d3152", c2:"#f08a24" },
+    duracion:"≈ 7–8 h", dificultad:"Fácil", incluye:"Transporte · Guía", tarifas:[160,110,95,85], noEntradas:true, precio:"", c1:"#0d3152", c2:"#f08a24" },
   { icono:"🏖️", nombre:"Playas: El Tunco, El Zonte y Surf City", foto:wm("Tunco.jpg"),
     desc:"Día de sol y surf en la Ruta Surf City: El Tunco, Sunzal, El Zonte. Opción de clases de surf.",
     duracion:"≈ 8 h", dificultad:"Fácil", incluye:"Transporte", precio:"", c1:"#1b6ca8", c2:"#f08a24" },
@@ -287,7 +301,7 @@ const GALERIA = [
 <script>
 // ===================== IDIOMAS / LANGUAGES =====================
 const TXT = {
-es:{ t:"Traslados y Tours en El Salvador", nav_tr:"Traslados", nav_to:"Tours", nav_ga:"Galería", nav_re:"Reservar",
+es:{ md:"Traslados privados desde el aeropuerto de El Salvador (SAL) y tours guiados: San Salvador, El Tunco, Volcán de Santa Ana, Ruta de las Flores, Suchitoto y Lago de Coatepeque.", t:"Traslados y Tours en El Salvador", nav_tr:"Traslados", nav_to:"Tours", nav_ga:"Galería", nav_re:"Reservar",
  hero_s:"El Salvador · Servicio privado", hero_h:"Llega seguro. Recorre El Salvador a tu ritmo.",
  hero_p:"Traslados desde y hacia el Aeropuerto Internacional y tours guiados a los lugares más lindos del país.",
  hero_wa:"Escríbenos por WhatsApp", hero_to:"Ver tours",
@@ -300,10 +314,11 @@ es:{ t:"Traslados y Tours en El Salvador", nav_tr:"Traslados", nav_to:"Tours", n
  re_t:"Reservas", re_h:"Cotiza tu viaje", re_l:"Llena los datos y te abrimos un mensaje de WhatsApp listo para enviar.",
  f_n:"Nombre", f_s:"Servicio", f_d:"Fecha", f_p:"Personas", f_e:"Número de vuelo / hotel o dirección (opcional)", f_go:"Enviar por WhatsApp",
  credit:"Fotos: Wikimedia Commons (licencias Creative Commons). Autores en commons.wikimedia.org",
+ pp:"por persona", tiers:"Por persona según el grupo", noent:"Entradas no incluidas", ppl1:"persona", ppln:"personas",
  both:"⇄ Ida y vuelta", fromto:"Desde / hacia el aeropuerto", from:"Desde", ask:"Consultar precio", book:"Reservar", og_tr:"Traslados", og_to:"Tours", pt:"Traslado", pto:"Tour",
  dif:{Moderada:"Moderada","Fácil":"Fácil"}, inc:{},
  w_hi:"Hola, quisiera información sobre traslados y tours.", w_tour:"Hola, me interesa el tour: ", w_q:"Hola, quiero cotizar:", w_s:"Servicio", w_n:"Nombre", w_d:"Fecha", w_p:"Personas", w_f:"Vuelo/Dirección", w_tbd:"por definir" },
-en:{ t:"Transfers & Tours in El Salvador", nav_tr:"Transfers", nav_to:"Tours", nav_ga:"Gallery", nav_re:"Book now",
+en:{ md:"Private airport transfers (SAL) and guided tours in El Salvador: San Salvador, El Tunco, Santa Ana Volcano, Ruta de las Flores, Suchitoto. Traslados del aeropuerto y tours privados.", t:"Transfers & Tours in El Salvador", nav_tr:"Transfers", nav_to:"Tours", nav_ga:"Gallery", nav_re:"Book now",
  hero_s:"El Salvador · Private service", hero_h:"Arrive safely. Explore El Salvador at your own pace.",
  hero_p:"Transfers to and from the International Airport and guided tours to the most beautiful places in the country.",
  hero_wa:"Message us on WhatsApp", hero_to:"See tours",
@@ -316,10 +331,11 @@ en:{ t:"Transfers & Tours in El Salvador", nav_tr:"Transfers", nav_to:"Tours", n
  re_t:"Bookings", re_h:"Get a quote for your trip", re_l:"Fill in your details and we'll open a WhatsApp message ready to send.",
  f_n:"Name", f_s:"Service", f_d:"Date", f_p:"Guests", f_e:"Flight number / hotel or address (optional)", f_go:"Send via WhatsApp",
  credit:"Photos: Wikimedia Commons (Creative Commons licenses). Authors at commons.wikimedia.org",
+ pp:"per person", tiers:"Per person by group size", noent:"Entrance fees not included", ppl1:"person", ppln:"people",
  both:"⇄ Round trip", fromto:"To / from the airport", from:"From", ask:"Ask for price", book:"Book", og_tr:"Transfers", og_to:"Tours", pt:"Transfer", pto:"Tour",
  dif:{Moderada:"Moderate","Fácil":"Easy"}, inc:{"Transporte":"Transportation","Guía":"Guide","Entrada al parque":"Park entrance","Entradas":"Entrance fees"},
  w_hi:"Hello, I would like information about transfers and tours.", w_tour:"Hello, I'm interested in the tour: ", w_q:"Hello, I'd like a quote for:", w_s:"Service", w_n:"Name", w_d:"Date", w_p:"Guests", w_f:"Flight/Address", w_tbd:"to be defined" },
-fr:{ t:"Transferts et Tours au Salvador", nav_tr:"Transferts", nav_to:"Tours", nav_ga:"Galerie", nav_re:"Réserver",
+fr:{ md:"Transferts privés depuis l'aéroport du Salvador (SAL) et tours guidés : San Salvador, El Tunco, volcan de Santa Ana, Route des Fleurs, Suchitoto et lac Coatepeque.", t:"Transferts et Tours au Salvador", nav_tr:"Transferts", nav_to:"Tours", nav_ga:"Galerie", nav_re:"Réserver",
  hero_s:"El Salvador · Service privé", hero_h:"Arrivez en toute sécurité. Découvrez le Salvador à votre rythme.",
  hero_p:"Transferts depuis et vers l'aéroport international et visites guidées des plus beaux endroits du pays.",
  hero_wa:"Écrivez-nous sur WhatsApp", hero_to:"Voir les tours",
@@ -332,10 +348,11 @@ fr:{ t:"Transferts et Tours au Salvador", nav_tr:"Transferts", nav_to:"Tours", n
  re_t:"Réservations", re_h:"Demandez un devis", re_l:"Remplissez les informations et nous ouvrirons un message WhatsApp prêt à envoyer.",
  f_n:"Nom", f_s:"Service", f_d:"Date", f_p:"Personnes", f_e:"Numéro de vol / hôtel ou adresse (facultatif)", f_go:"Envoyer par WhatsApp",
  credit:"Photos : Wikimedia Commons (licences Creative Commons). Auteurs sur commons.wikimedia.org",
+ pp:"par personne", tiers:"Par personne selon la taille du groupe", noent:"Entrées non incluses", ppl1:"personne", ppln:"personnes",
  both:"⇄ Aller-retour", fromto:"Depuis / vers l'aéroport", from:"À partir de", ask:"Prix sur demande", book:"Réserver", og_tr:"Transferts", og_to:"Tours", pt:"Transfert", pto:"Tour",
  dif:{Moderada:"Modérée","Fácil":"Facile"}, inc:{"Transporte":"Transport","Guía":"Guide","Entrada al parque":"Entrée du parc","Entradas":"Entrées"},
  w_hi:"Bonjour, je souhaiterais des informations sur les transferts et les tours.", w_tour:"Bonjour, le tour suivant m'intéresse : ", w_q:"Bonjour, je souhaite un devis pour :", w_s:"Service", w_n:"Nom", w_d:"Date", w_p:"Personnes", w_f:"Vol/Adresse", w_tbd:"à définir" },
-pt:{ t:"Traslados e Tours em El Salvador", nav_tr:"Traslados", nav_to:"Tours", nav_ga:"Galeria", nav_re:"Reservar",
+pt:{ md:"Traslados privados do aeroporto de El Salvador (SAL) e tours guiados: San Salvador, El Tunco, Vulcão de Santa Ana, Rota das Flores, Suchitoto e Lago Coatepeque.", t:"Traslados e Tours em El Salvador", nav_tr:"Traslados", nav_to:"Tours", nav_ga:"Galeria", nav_re:"Reservar",
  hero_s:"El Salvador · Serviço privado", hero_h:"Chegue com segurança. Conheça El Salvador no seu ritmo.",
  hero_p:"Traslados de e para o Aeroporto Internacional e passeios guiados pelos lugares mais bonitos do país.",
  hero_wa:"Fale conosco no WhatsApp", hero_to:"Ver tours",
@@ -348,6 +365,7 @@ pt:{ t:"Traslados e Tours em El Salvador", nav_tr:"Traslados", nav_to:"Tours", n
  re_t:"Reservas", re_h:"Peça um orçamento", re_l:"Preencha os dados e abriremos uma mensagem de WhatsApp pronta para enviar.",
  f_n:"Nome", f_s:"Serviço", f_d:"Data", f_p:"Pessoas", f_e:"Número do voo / hotel ou endereço (opcional)", f_go:"Enviar pelo WhatsApp",
  credit:"Fotos: Wikimedia Commons (licenças Creative Commons). Autores em commons.wikimedia.org",
+ pp:"por pessoa", tiers:"Por pessoa conforme o grupo", noent:"Ingressos não incluídos", ppl1:"pessoa", ppln:"pessoas",
  both:"⇄ Ida e volta", fromto:"De / para o aeroporto", from:"A partir de", ask:"Consultar preço", book:"Reservar", og_tr:"Traslados", og_to:"Tours", pt:"Traslado", pto:"Tour",
  dif:{Moderada:"Moderada","Fácil":"Fácil"}, inc:{"Transporte":"Transporte","Guía":"Guia","Entrada al parque":"Entrada do parque","Entradas":"Ingressos"},
  w_hi:"Olá, gostaria de informações sobre traslados e tours.", w_tour:"Olá, tenho interesse no tour: ", w_q:"Olá, gostaria de um orçamento:", w_s:"Serviço", w_n:"Nome", w_d:"Data", w_p:"Pessoas", w_f:"Voo/Endereço", w_tbd:"a definir" }
@@ -391,6 +409,8 @@ const to_inc  = t => t.incluye.split(" · ").map(x => TXT[L].inc[x] || x).join("
 
 const wa = (txt) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
 const $ = (id) => document.getElementById(id);
+const precioTour = t => t.tarifas ? `${T("from")} $${Math.min(...t.tarifas)} ${T("pp")}` : precio(t.precio);
+const tiersHtml = t => t.tarifas ? `<p class="tiers"><b>${T("tiers")}</b><br>${t.tarifas.map((v, i) => `${i + 1} ${i ? T("ppln") : T("ppl1")}: $${v}`).join(" · ")}${t.noEntradas ? `<br>${T("noent")}` : ""}</p>` : "";
 const precio = (p) => p ? `${T("from")} ${p}` : T("ask");
 const foto = (src, icono, extra = "") => `
   <div class="ph" ${extra}>${icono}<img src="${src}" alt="" loading="lazy" onerror="this.remove()"></div>`;
@@ -417,6 +437,7 @@ $("listaGaleria").innerHTML = GALERIA.map(src => foto(src, "📷")).join("");
 function render() {
   document.documentElement.lang = L;
   document.title = `${CONFIG.negocio} · ${T("t")}`;
+  { const m = document.querySelector('meta[name="description"]'); if (m) m.content = T("md"); }
   document.querySelectorAll("[data-i]").forEach(e => e.innerHTML = T(e.dataset.i));
   $("heroWa").href = wa(T("w_hi"));
   $("fab").href = $("heroWa").href;
@@ -439,8 +460,9 @@ function render() {
         <h3>${to_name(t, i)}</h3>
         <p>${to_desc(t, i)}</p>
         <ul><li>⏱ ${t.duracion}</li><li>🥾 ${T("dif")[t.dificultad] || t.dificultad}</li><li>✔ ${to_inc(t)}</li></ul>
+        ${tiersHtml(t)}
         <div class="foot">
-          <span class="precio">${precio(t.precio)}</span>
+          <span class="precio">${precioTour(t)}</span>
           <a class="reservar" target="_blank" rel="noopener" href="${wa(T("w_tour") + to_name(t, i))}">${T("book")}</a>
         </div>
       </div>
