@@ -108,6 +108,7 @@
   footer{background:#081f36;color:#9fb4c9;text-align:center;padding:28px 20px;font-size:.88rem}
   footer a{color:#fff}
   .fab{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#053b1d;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .langsel{width:auto;padding:5px 8px;border-radius:99px;border:1px solid #c9d6e4;background:#fff;font-size:.85rem;color:var(--gris);cursor:pointer}
 </style>
 </head>
 <body>
@@ -183,10 +184,13 @@ const GALERIA = [
   <div class="wrap">
     <a class="logo" href="#inicio"><span class="lg"></span><span id="logoTxt"></span></a>
     <nav>
-      <a href="#traslados">Traslados</a>
-      <a href="#tours">Tours</a>
-      <a href="#galeria">Galería</a>
-      <a class="btn-mini" href="#reserva">Reservar</a>
+      <a href="#traslados" data-i="nav_tr"></a>
+      <a href="#tours" data-i="nav_to"></a>
+      <a href="#galeria" data-i="nav_ga"></a>
+      <a class="btn-mini" href="#reserva" data-i="nav_re"></a>
+      <select id="lang" class="langsel" aria-label="Language">
+        <option value="es">🇸🇻 ES</option><option value="en">🇺🇸 EN</option><option value="fr">🇫🇷 FR</option><option value="pt">🇧🇷 PT</option>
+      </select>
     </nav>
   </div>
 </header>
@@ -196,77 +200,77 @@ const GALERIA = [
     <div class="bg" id="heroBg"></div>
     <div class="wrap">
       <div class="lg big"></div>
-      <small>El Salvador · Servicio privado</small>
-      <h1>Llega seguro. Recorre El Salvador a tu ritmo.</h1>
-      <p>Traslados desde y hacia el Aeropuerto Internacional y tours guiados a los lugares más lindos del país.</p>
+      <small data-i="hero_s"></small>
+      <h1 data-i="hero_h"></h1>
+      <p data-i="hero_p"></p>
       <div class="btns">
-        <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-        <a class="btn btn-line" href="#tours">Ver tours</a>
+        <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener" data-i="hero_wa"></a>
+        <a class="btn btn-line" href="#tours" data-i="hero_to"></a>
       </div>
     </div>
   </div>
 
   <div class="perks">
     <div class="wrap">
-      <div><b>✈️</b>Te esperamos en el aeropuerto</div>
-      <div><b>🚐</b>Vehículos cómodos y con A/C</div>
-      <div><b>🕒</b>Seguimiento de tu vuelo</div>
-      <div><b>💳</b>Aceptamos tarjeta y Bitcoin</div>
-      <div><b>🤝</b>Atención en español e inglés</div>
+      <div><b>✈️</b><span data-i="p1"></span></div>
+      <div><b>🚐</b><span data-i="p2"></span></div>
+      <div><b>🕒</b><span data-i="p3"></span></div>
+      <div><b>💳</b><span data-i="p4"></span></div>
+      <div><b>🤝</b><span data-i="p5"></span></div>
     </div>
   </div>
 
   <section id="traslados">
     <div class="wrap">
-      <span class="tag">Traslados</span>
-      <h2>Aeropuerto ⇄ tu destino</h2>
-      <p class="lead">Servicio puerta a puerta desde el Aeropuerto Internacional de El Salvador (SAL) hacia tu hotel o dirección, y de regreso. Todos los trayectos son de <b>ida y vuelta</b>.</p>
+      <span class="tag" data-i="nav_tr"></span>
+      <h2 data-i="tr_h"></h2>
+      <p class="lead" data-i="tr_l"></p>
       <div class="transfers" id="listaTraslados"></div>
-      <p class="note">* Tiempos aproximados, pueden variar según el tráfico. Precios por vehículo, no por persona. ¿No ves tu destino? Escríbenos y lo cotizamos.</p>
+      <p class="note" data-i="tr_n"></p>
     </div>
   </section>
 
   <section id="tours">
     <div class="wrap">
-      <span class="tag">Tours</span>
-      <h2>Conoce lo mejor de El Salvador</h2>
-      <p class="lead">Tours privados con transporte y guía. Podemos adaptar el itinerario a tu grupo.</p>
+      <span class="tag" data-i="nav_to"></span>
+      <h2 data-i="to_h"></h2>
+      <p class="lead" data-i="to_l"></p>
       <div class="tours" id="listaTours"></div>
     </div>
   </section>
 
   <section id="galeria">
     <div class="wrap">
-      <span class="tag">Galería</span>
-      <h2>Momentos en El Salvador</h2>
-      <p class="lead">Un vistazo a los lugares que visitarás.</p>
+      <span class="tag" data-i="nav_ga"></span>
+      <h2 data-i="ga_h"></h2>
+      <p class="lead" data-i="ga_l"></p>
       <div class="gal" id="listaGaleria"></div>
     </div>
   </section>
 
   <section id="pagos">
     <div class="wrap">
-      <span class="tag">Formas de pago</span>
-      <h2>Paga como prefieras</h2>
+      <span class="tag" data-i="pa_t"></span>
+      <h2 data-i="pa_h"></h2>
       <div class="pagos">
-        <div class="pago"><div class="ic">💳</div><div><b>Tarjeta de crédito y débito</b><span>Visa y Mastercard</span></div></div>
-        <div class="pago"><div class="ic btc">₿</div><div><b>Bitcoin</b><span>Pago en criptomoneda aceptado</span></div></div>
+        <div class="pago"><div class="ic">💳</div><div><b data-i="pa_c"></b><span data-i="pa_cs"></span></div></div>
+        <div class="pago"><div class="ic btc">₿</div><div><b>Bitcoin</b><span data-i="pa_bs"></span></div></div>
       </div>
     </div>
   </section>
 
   <section id="reserva">
     <div class="wrap">
-      <span class="tag">Reservas</span>
-      <h2>Cotiza tu viaje</h2>
-      <p class="lead">Llena los datos y te abrimos un mensaje de WhatsApp listo para enviar.</p>
+      <span class="tag" data-i="re_t"></span>
+      <h2 data-i="re_h"></h2>
+      <p class="lead" data-i="re_l"></p>
       <form id="form">
-        <div><label>Nombre</label><input id="f_nombre" required></div>
-        <div><label>Servicio</label><select id="f_servicio"></select></div>
-        <div><label>Fecha</label><input id="f_fecha" type="date"></div>
-        <div><label>Personas</label><input id="f_personas" type="number" min="1" value="2"></div>
-        <div class="full"><label>Número de vuelo / hotel o dirección (opcional)</label><input id="f_extra"></div>
-        <div class="full"><button class="btn btn-main" type="submit">Enviar por WhatsApp</button></div>
+        <div><label data-i="f_n"></label><input id="f_nombre" required></div>
+        <div><label data-i="f_s"></label><select id="f_servicio"></select></div>
+        <div><label data-i="f_d"></label><input id="f_fecha" type="date"></div>
+        <div><label data-i="f_p"></label><input id="f_personas" type="number" min="1" value="2"></div>
+        <div class="full"><label data-i="f_e"></label><input id="f_extra"></div>
+        <div class="full"><button class="btn btn-main" type="submit" data-i="f_go"></button></div>
       </form>
     </div>
   </section>
@@ -275,76 +279,205 @@ const GALERIA = [
 <footer>
   <p><b id="ftNegocio"></b> · <span id="ftTel"></span> · <a id="ftMail" href="#"></a> <span id="ftIg"></span></p>
   <p style="margin-top:6px">© <span id="anio"></span> · El Salvador</p>
-  <p style="margin-top:6px;font-size:.78rem;opacity:.7">Fotos: Wikimedia Commons (licencias Creative Commons). Autores en commons.wikimedia.org</p>
+  <p style="margin-top:6px;font-size:.78rem;opacity:.7" data-i="credit"></p>
 </footer>
 
 <a class="fab" id="fab" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
 
 <script>
+// ===================== IDIOMAS / LANGUAGES =====================
+const TXT = {
+es:{ t:"Traslados y Tours en El Salvador", nav_tr:"Traslados", nav_to:"Tours", nav_ga:"Galería", nav_re:"Reservar",
+ hero_s:"El Salvador · Servicio privado", hero_h:"Llega seguro. Recorre El Salvador a tu ritmo.",
+ hero_p:"Traslados desde y hacia el Aeropuerto Internacional y tours guiados a los lugares más lindos del país.",
+ hero_wa:"Escríbenos por WhatsApp", hero_to:"Ver tours",
+ p1:"Te esperamos en el aeropuerto", p2:"Vehículos cómodos y con A/C", p3:"Seguimiento de tu vuelo", p4:"Aceptamos tarjeta y Bitcoin", p5:"Atención en español e inglés",
+ tr_h:"Aeropuerto ⇄ tu destino", tr_l:"Servicio puerta a puerta desde el Aeropuerto Internacional de El Salvador (SAL) hacia tu hotel o dirección, y de regreso. Todos los trayectos son de <b>ida y vuelta</b>.",
+ tr_n:"* Tiempos aproximados, pueden variar según el tráfico. Precios por vehículo, no por persona. ¿No ves tu destino? Escríbenos y lo cotizamos.",
+ to_h:"Conoce lo mejor de El Salvador", to_l:"Tours privados con transporte y guía. Podemos adaptar el itinerario a tu grupo.",
+ ga_h:"Momentos en El Salvador", ga_l:"Un vistazo a los lugares que visitarás.",
+ pa_t:"Formas de pago", pa_h:"Paga como prefieras", pa_c:"Tarjeta de crédito y débito", pa_cs:"Visa y Mastercard", pa_bs:"Pago en criptomoneda aceptado",
+ re_t:"Reservas", re_h:"Cotiza tu viaje", re_l:"Llena los datos y te abrimos un mensaje de WhatsApp listo para enviar.",
+ f_n:"Nombre", f_s:"Servicio", f_d:"Fecha", f_p:"Personas", f_e:"Número de vuelo / hotel o dirección (opcional)", f_go:"Enviar por WhatsApp",
+ credit:"Fotos: Wikimedia Commons (licencias Creative Commons). Autores en commons.wikimedia.org",
+ both:"⇄ Ida y vuelta", fromto:"Desde / hacia el aeropuerto", from:"Desde", ask:"Consultar precio", book:"Reservar", og_tr:"Traslados", og_to:"Tours", pt:"Traslado", pto:"Tour",
+ dif:{Moderada:"Moderada","Fácil":"Fácil"}, inc:{},
+ w_hi:"Hola, quisiera información sobre traslados y tours.", w_tour:"Hola, me interesa el tour: ", w_q:"Hola, quiero cotizar:", w_s:"Servicio", w_n:"Nombre", w_d:"Fecha", w_p:"Personas", w_f:"Vuelo/Dirección", w_tbd:"por definir" },
+en:{ t:"Transfers & Tours in El Salvador", nav_tr:"Transfers", nav_to:"Tours", nav_ga:"Gallery", nav_re:"Book now",
+ hero_s:"El Salvador · Private service", hero_h:"Arrive safely. Explore El Salvador at your own pace.",
+ hero_p:"Transfers to and from the International Airport and guided tours to the most beautiful places in the country.",
+ hero_wa:"Message us on WhatsApp", hero_to:"See tours",
+ p1:"We meet you at the airport", p2:"Comfortable, air-conditioned vehicles", p3:"Flight tracking", p4:"We accept cards and Bitcoin", p5:"Service in Spanish and English",
+ tr_h:"Airport ⇄ your destination", tr_l:"Door-to-door service from El Salvador International Airport (SAL) to your hotel or address, and back. All trips are <b>round trip</b>.",
+ tr_n:"* Approximate times; they may vary with traffic. Prices per vehicle, not per person. Don't see your destination? Message us and we'll quote it.",
+ to_h:"Discover the best of El Salvador", to_l:"Private tours with transportation and guide. We can adapt the itinerary to your group.",
+ ga_h:"Moments in El Salvador", ga_l:"A glimpse of the places you will visit.",
+ pa_t:"Payment methods", pa_h:"Pay the way you prefer", pa_c:"Credit and debit card", pa_cs:"Visa and Mastercard", pa_bs:"Cryptocurrency payments accepted",
+ re_t:"Bookings", re_h:"Get a quote for your trip", re_l:"Fill in your details and we'll open a WhatsApp message ready to send.",
+ f_n:"Name", f_s:"Service", f_d:"Date", f_p:"Guests", f_e:"Flight number / hotel or address (optional)", f_go:"Send via WhatsApp",
+ credit:"Photos: Wikimedia Commons (Creative Commons licenses). Authors at commons.wikimedia.org",
+ both:"⇄ Round trip", fromto:"To / from the airport", from:"From", ask:"Ask for price", book:"Book", og_tr:"Transfers", og_to:"Tours", pt:"Transfer", pto:"Tour",
+ dif:{Moderada:"Moderate","Fácil":"Easy"}, inc:{"Transporte":"Transportation","Guía":"Guide","Entrada al parque":"Park entrance","Entradas":"Entrance fees"},
+ w_hi:"Hello, I would like information about transfers and tours.", w_tour:"Hello, I'm interested in the tour: ", w_q:"Hello, I'd like a quote for:", w_s:"Service", w_n:"Name", w_d:"Date", w_p:"Guests", w_f:"Flight/Address", w_tbd:"to be defined" },
+fr:{ t:"Transferts et Tours au Salvador", nav_tr:"Transferts", nav_to:"Tours", nav_ga:"Galerie", nav_re:"Réserver",
+ hero_s:"El Salvador · Service privé", hero_h:"Arrivez en toute sécurité. Découvrez le Salvador à votre rythme.",
+ hero_p:"Transferts depuis et vers l'aéroport international et visites guidées des plus beaux endroits du pays.",
+ hero_wa:"Écrivez-nous sur WhatsApp", hero_to:"Voir les tours",
+ p1:"Nous vous attendons à l'aéroport", p2:"Véhicules confortables et climatisés", p3:"Suivi de votre vol", p4:"Carte bancaire et Bitcoin acceptés", p5:"Service en espagnol et en anglais",
+ tr_h:"Aéroport ⇄ votre destination", tr_l:"Service porte à porte depuis l'aéroport international d'El Salvador (SAL) jusqu'à votre hôtel ou adresse, et retour. Tous les trajets sont en <b>aller-retour</b>.",
+ tr_n:"* Durées approximatives, pouvant varier selon la circulation. Prix par véhicule, et non par personne. Vous ne voyez pas votre destination ? Écrivez-nous et nous établirons un devis.",
+ to_h:"Découvrez le meilleur du Salvador", to_l:"Tours privés avec transport et guide. Nous pouvons adapter l'itinéraire à votre groupe.",
+ ga_h:"Moments au Salvador", ga_l:"Un aperçu des lieux que vous visiterez.",
+ pa_t:"Moyens de paiement", pa_h:"Payez comme vous préférez", pa_c:"Carte de crédit et de débit", pa_cs:"Visa et Mastercard", pa_bs:"Paiement en cryptomonnaie accepté",
+ re_t:"Réservations", re_h:"Demandez un devis", re_l:"Remplissez les informations et nous ouvrirons un message WhatsApp prêt à envoyer.",
+ f_n:"Nom", f_s:"Service", f_d:"Date", f_p:"Personnes", f_e:"Numéro de vol / hôtel ou adresse (facultatif)", f_go:"Envoyer par WhatsApp",
+ credit:"Photos : Wikimedia Commons (licences Creative Commons). Auteurs sur commons.wikimedia.org",
+ both:"⇄ Aller-retour", fromto:"Depuis / vers l'aéroport", from:"À partir de", ask:"Prix sur demande", book:"Réserver", og_tr:"Transferts", og_to:"Tours", pt:"Transfert", pto:"Tour",
+ dif:{Moderada:"Modérée","Fácil":"Facile"}, inc:{"Transporte":"Transport","Guía":"Guide","Entrada al parque":"Entrée du parc","Entradas":"Entrées"},
+ w_hi:"Bonjour, je souhaiterais des informations sur les transferts et les tours.", w_tour:"Bonjour, le tour suivant m'intéresse : ", w_q:"Bonjour, je souhaite un devis pour :", w_s:"Service", w_n:"Nom", w_d:"Date", w_p:"Personnes", w_f:"Vol/Adresse", w_tbd:"à définir" },
+pt:{ t:"Traslados e Tours em El Salvador", nav_tr:"Traslados", nav_to:"Tours", nav_ga:"Galeria", nav_re:"Reservar",
+ hero_s:"El Salvador · Serviço privado", hero_h:"Chegue com segurança. Conheça El Salvador no seu ritmo.",
+ hero_p:"Traslados de e para o Aeroporto Internacional e passeios guiados pelos lugares mais bonitos do país.",
+ hero_wa:"Fale conosco no WhatsApp", hero_to:"Ver tours",
+ p1:"Esperamos você no aeroporto", p2:"Veículos confortáveis e com ar-condicionado", p3:"Acompanhamento do seu voo", p4:"Aceitamos cartão e Bitcoin", p5:"Atendimento em espanhol e inglês",
+ tr_h:"Aeroporto ⇄ seu destino", tr_l:"Serviço porta a porta do Aeroporto Internacional de El Salvador (SAL) até o seu hotel ou endereço, e de volta. Todos os trajetos são de <b>ida e volta</b>.",
+ tr_n:"* Tempos aproximados, podem variar conforme o trânsito. Preços por veículo, não por pessoa. Não encontrou seu destino? Escreva para nós e faremos um orçamento.",
+ to_h:"Conheça o melhor de El Salvador", to_l:"Tours privados com transporte e guia. Podemos adaptar o roteiro ao seu grupo.",
+ ga_h:"Momentos em El Salvador", ga_l:"Uma amostra dos lugares que você vai visitar.",
+ pa_t:"Formas de pagamento", pa_h:"Pague como preferir", pa_c:"Cartão de crédito e débito", pa_cs:"Visa e Mastercard", pa_bs:"Pagamento em criptomoeda aceito",
+ re_t:"Reservas", re_h:"Peça um orçamento", re_l:"Preencha os dados e abriremos uma mensagem de WhatsApp pronta para enviar.",
+ f_n:"Nome", f_s:"Serviço", f_d:"Data", f_p:"Pessoas", f_e:"Número do voo / hotel ou endereço (opcional)", f_go:"Enviar pelo WhatsApp",
+ credit:"Fotos: Wikimedia Commons (licenças Creative Commons). Autores em commons.wikimedia.org",
+ both:"⇄ Ida e volta", fromto:"De / para o aeroporto", from:"A partir de", ask:"Consultar preço", book:"Reservar", og_tr:"Traslados", og_to:"Tours", pt:"Traslado", pto:"Tour",
+ dif:{Moderada:"Moderada","Fácil":"Fácil"}, inc:{"Transporte":"Transporte","Guía":"Guia","Entrada al parque":"Entrada do parque","Entradas":"Ingressos"},
+ w_hi:"Olá, gostaria de informações sobre traslados e tours.", w_tour:"Olá, tenho interesse no tour: ", w_q:"Olá, gostaria de um orçamento:", w_s:"Serviço", w_n:"Nome", w_d:"Data", w_p:"Pessoas", w_f:"Voo/Endereço", w_tbd:"a definir" }
+};
+
+// Traducciones de destinos de traslado (mismo orden que TRASLADOS)
+const TR_N = {
+en:["San Salvador (Downtown / Zona Rosa / Escalón)","Santa Tecla / Antiguo Cuscatlán","La Libertad / El Tunco / Sunzal","El Zonte / San Blas Beach","Costa del Sol / Esterón Beach","Santa Ana / Chalchuapa","Flower Route (Juayúa, Apaneca, Ataco)","Suchitoto"],
+fr:["San Salvador (Centre / Zona Rosa / Escalón)","Santa Tecla / Antiguo Cuscatlán","La Libertad / El Tunco / Sunzal","El Zonte / Plage San Blas","Costa del Sol / Plage Esterón","Santa Ana / Chalchuapa","Route des Fleurs (Juayúa, Apaneca, Ataco)","Suchitoto"],
+pt:["San Salvador (Centro / Zona Rosa / Escalón)","Santa Tecla / Antiguo Cuscatlán","La Libertad / El Tunco / Sunzal","El Zonte / Praia San Blas","Costa del Sol / Praia Esterón","Santa Ana / Chalchuapa","Rota das Flores (Juayúa, Apaneca, Ataco)","Suchitoto"]
+};
+
+// Traducciones de tours (mismo orden que TOURS): [nombre, descripción]
+const TO_N = {
+en:[["Santa Ana Volcano and Lake Coatepeque","Guided hike to the Ilamatepec crater and its turquoise lagoon, then a stop at Lake Coatepeque on the way down for lunch, relaxing and enjoying the views."],
+ ["Flower Route","Juayúa, Apaneca, Ataco and Salcoatitán: colorful towns, murals, coffee, local cuisine and the food fair."],
+ ["San Salvador City Tour","Metropolitan Cathedral, National Palace, National Theater, Gerardo Barrios Plaza, Savior of the World Monument and more."],
+ ["Maya Route: Joya de Cerén, San Andrés and Tazumal","A tour of three Maya archaeological sites: Joya de Cerén (UNESCO World Heritage), the San Andrés pyramid and Tazumal in Chalchuapa."],
+ ["Beaches: El Tunco, El Zonte and Surf City","A day of sun and surf on the Surf City route: El Tunco, Sunzal, El Zonte. Surf lessons available."],
+ ["Suchitoto, colonial town","Cobblestone streets, art, Lake Suchitlán and the Los Tercios waterfall. A colonial charm."]],
+fr:[["Volcan de Santa Ana et lac Coatepeque","Randonnée guidée jusqu'au cratère de l'Ilamatepec et son lagon turquoise, puis arrêt au lac Coatepeque en redescendant pour déjeuner, vous détendre et profiter de la vue."],
+ ["Route des Fleurs","Juayúa, Apaneca, Ataco et Salcoatitán : villages colorés, fresques, café, gastronomie et foire gourmande."],
+ ["Tour métropolitain de San Salvador","Cathédrale métropolitaine, Palais national, Théâtre national, place Gerardo Barrios, monument au Divin Sauveur du Monde et bien plus."],
+ ["Route Maya : Joya de Cerén, San Andrés et Tazumal","Circuit à travers trois sites archéologiques mayas : Joya de Cerén (patrimoine mondial de l'UNESCO), la pyramide de San Andrés et Tazumal à Chalchuapa."],
+ ["Plages : El Tunco, El Zonte et Surf City","Journée de soleil et de surf sur la route Surf City : El Tunco, Sunzal, El Zonte. Cours de surf en option."],
+ ["Suchitoto, village colonial","Rues pavées, art, lac Suchitlán et cascade Los Tercios. Un charme colonial."]],
+pt:[["Vulcão de Santa Ana e Lago Coatepeque","Caminhada guiada até a cratera do Ilamatepec e sua lagoa turquesa e, na descida, parada no Lago Coatepeque para almoçar, relaxar e curtir a vista."],
+ ["Rota das Flores","Juayúa, Apaneca, Ataco e Salcoatitán: cidades coloridas, murais, café, gastronomia e feira de comidas."],
+ ["Tour Metropolitano de San Salvador","Catedral Metropolitana, Palácio Nacional, Teatro Nacional, Praça Gerardo Barrios, Monumento ao Divino Salvador do Mundo e muito mais."],
+ ["Rota Maia: Joya de Cerén, San Andrés e Tazumal","Passeio por três sítios arqueológicos maias: Joya de Cerén (Patrimônio Mundial), a pirâmide de San Andrés e Tazumal, em Chalchuapa."],
+ ["Praias: El Tunco, El Zonte e Surf City","Dia de sol e surfe na rota Surf City: El Tunco, Sunzal, El Zonte. Opção de aulas de surfe."],
+ ["Suchitoto, cidade colonial","Ruas de pedra, arte, o lago Suchitlán e a cachoeira Los Tercios. Um encanto colonial."]]
+};
+
+let L = "es";
+const T = k => TXT[L][k];
+const tr_name = (t, i) => L === "es" ? t.destino : TR_N[L][i];
+const to_name = (t, i) => L === "es" ? t.nombre : TO_N[L][i][0];
+const to_desc = (t, i) => L === "es" ? t.desc : TO_N[L][i][1];
+const to_inc  = t => t.incluye.split(" · ").map(x => TXT[L].inc[x] || x).join(" · ");
+
 const wa = (txt) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
 const $ = (id) => document.getElementById(id);
-const precio = (p) => p ? `Desde ${p}` : "Consultar precio";
+const precio = (p) => p ? `${T("from")} ${p}` : T("ask");
+const foto = (src, icono, extra = "") => `
+  <div class="ph" ${extra}>${icono}<img src="${src}" alt="" loading="lazy" onerror="this.remove()"></div>`;
 
-// Encabezado / pie
+// Encabezado / pie (no cambian con el idioma)
 { const [a, ...b] = CONFIG.negocio.split(" "); $("logoTxt").innerHTML = a + (b.length ? " <span>" + b.join(" ") + "</span>" : ""); }
 document.querySelectorAll(".lg").forEach(e => e.innerHTML = `<img src="${LOGO_SRC}" alt="Logo ${CONFIG.negocio}">`);
 { const ic = document.createElement("link"); ic.rel = "icon"; ic.href = FAVICON; document.head.appendChild(ic); }
-document.title = `${CONFIG.negocio} · Traslados y Tours en El Salvador`;
 $("ftNegocio").textContent = CONFIG.negocio;
 $("ftTel").textContent = CONFIG.telefono;
 if (CONFIG.correo) { $("ftMail").textContent = CONFIG.correo; $("ftMail").href = "mailto:" + CONFIG.correo; } else { $("ftMail").previousSibling.remove(); $("ftMail").remove(); }
 if (CONFIG.instagram) $("ftIg").innerHTML = `· <a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram</a>`;
 $("anio").textContent = new Date().getFullYear();
-$("heroWa").href = wa("Hola, quisiera información sobre traslados y tours.");
-$("fab").href = $("heroWa").href;
 
 // Portada (si la foto no existe se queda el degradado)
 const im = new Image();
 im.onload = () => $("heroBg").style.backgroundImage = `url(${CONFIG.fotoPortada})`;
 im.src = CONFIG.fotoPortada;
 
-// Traslados
-$("listaTraslados").innerHTML = TRASLADOS.map(t => `
-  <div class="tr">
-    <span class="both">⇄ Ida y vuelta</span>
-    <h3>${t.destino}</h3>
-    <div class="meta">Desde / hacia el aeropuerto · ${t.tiempo}</div>
-    <div class="precio">${precio(t.precio)}</div>
-  </div>`).join("");
-
-// Foto con degradado de respaldo
-const foto = (src, icono, extra = "") => `
-  <div class="ph" ${extra}>${icono}<img src="${src}" alt="" loading="lazy" onerror="this.remove()"></div>`;
-
-// Tours
-$("listaTours").innerHTML = TOURS.map((t, i) => `
-  <article class="card">
-    <div class="ph" style="--c1:${t.c1};--c2:${t.c2}">${t.icono}
-      <img src="${t.foto}" alt="${t.nombre}" loading="lazy" onerror="this.remove()">
-      <span class="badge">${t.duracion}</span>
-    </div>
-    <div class="body">
-      <h3>${t.nombre}</h3>
-      <p>${t.desc}</p>
-      <ul><li>⏱ ${t.duracion}</li><li>🥾 ${t.dificultad}</li><li>✔ ${t.incluye}</li></ul>
-      <div class="foot">
-        <span class="precio">${precio(t.precio)}</span>
-        <a class="reservar" target="_blank" rel="noopener" href="${wa('Hola, me interesa el tour: ' + t.nombre)}">Reservar</a>
-      </div>
-    </div>
-  </article>`).join("");
-
-// Galería
+// Galería (no depende del idioma)
 $("listaGaleria").innerHTML = GALERIA.map(src => foto(src, "📷")).join("");
 
-// Formulario
-$("f_servicio").innerHTML =
-  `<optgroup label="Traslados">${TRASLADOS.map(t => `<option>Traslado: ${t.destino}</option>`).join("")}</optgroup>` +
-  `<optgroup label="Tours">${TOURS.map(t => `<option>Tour: ${t.nombre}</option>`).join("")}</optgroup>`;
+// Pinta todo en el idioma elegido
+function render() {
+  document.documentElement.lang = L;
+  document.title = `${CONFIG.negocio} · ${T("t")}`;
+  document.querySelectorAll("[data-i]").forEach(e => e.innerHTML = T(e.dataset.i));
+  $("heroWa").href = wa(T("w_hi"));
+  $("fab").href = $("heroWa").href;
+
+  $("listaTraslados").innerHTML = TRASLADOS.map((t, i) => `
+    <div class="tr">
+      <span class="both">${T("both")}</span>
+      <h3>${tr_name(t, i)}</h3>
+      <div class="meta">${T("fromto")} · ${t.tiempo}</div>
+      <div class="precio">${precio(t.precio)}</div>
+    </div>`).join("");
+
+  $("listaTours").innerHTML = TOURS.map((t, i) => `
+    <article class="card">
+      <div class="ph" style="--c1:${t.c1};--c2:${t.c2}">${t.icono}
+        <img src="${t.foto}" alt="${to_name(t, i)}" loading="lazy" onerror="this.remove()">
+        <span class="badge">${t.duracion}</span>
+      </div>
+      <div class="body">
+        <h3>${to_name(t, i)}</h3>
+        <p>${to_desc(t, i)}</p>
+        <ul><li>⏱ ${t.duracion}</li><li>🥾 ${T("dif")[t.dificultad] || t.dificultad}</li><li>✔ ${to_inc(t)}</li></ul>
+        <div class="foot">
+          <span class="precio">${precio(t.precio)}</span>
+          <a class="reservar" target="_blank" rel="noopener" href="${wa(T("w_tour") + to_name(t, i))}">${T("book")}</a>
+        </div>
+      </div>
+    </article>`).join("");
+
+  const sel = $("f_servicio"), keep = sel.selectedIndex;
+  sel.innerHTML =
+    `<optgroup label="${T("og_tr")}">${TRASLADOS.map((t, i) => `<option>${T("pt")}: ${tr_name(t, i)}</option>`).join("")}</optgroup>` +
+    `<optgroup label="${T("og_to")}">${TOURS.map((t, i) => `<option>${T("pto")}: ${to_name(t, i)}</option>`).join("")}</optgroup>`;
+  sel.selectedIndex = Math.max(keep, 0);
+}
+
+// Idioma inicial: el que guardó la persona, o el de su navegador (por defecto inglés)
+function initLang() {
+  let s = null; try { s = localStorage.getItem("lang"); } catch (e) {}
+  if (!TXT[s]) {
+    s = "en";
+    for (const l of (navigator.languages || [navigator.language || "en"])) {
+      const c = (l || "").slice(0, 2).toLowerCase();
+      if (TXT[c]) { s = c; break; }
+    }
+  }
+  return s;
+}
+L = initLang();
+$("lang").value = L;
+$("lang").addEventListener("change", e => {
+  L = e.target.value;
+  try { localStorage.setItem("lang", L); } catch (err) {}
+  render();
+});
+render();
+
 $("form").addEventListener("submit", e => {
   e.preventDefault();
-  const msg = `Hola, quiero cotizar:\n• Servicio: ${$("f_servicio").value}\n• Nombre: ${$("f_nombre").value}\n• Fecha: ${$("f_fecha").value || "por definir"}\n• Personas: ${$("f_personas").value}` +
-              ($("f_extra").value ? `\n• Vuelo/Dirección: ${$("f_extra").value}` : "");
+  const msg = `${T("w_q")}\n• ${T("w_s")}: ${$("f_servicio").value}\n• ${T("w_n")}: ${$("f_nombre").value}\n• ${T("w_d")}: ${$("f_fecha").value || T("w_tbd")}\n• ${T("w_p")}: ${$("f_personas").value}` +
+              ($("f_extra").value ? `\n• ${T("w_f")}: ${$("f_extra").value}` : "");
   window.open(wa(msg), "_blank");
 });
 </script>
