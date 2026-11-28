@@ -149,14 +149,13 @@ const CONFIG = {
 
 // Traslados (ida y vuelta). Deja precio vacío "" para mostrar "Consultar precio".
 const TRASLADOS = [
-  { destino:"San Salvador (Centro / Zona Rosa / Escalón)", tiempo:"≈ 45 min", precio:"" },
-  { destino:"Santa Tecla / Antiguo Cuscatlán",             tiempo:"≈ 40 min", precio:"" },
-  { destino:"La Libertad / El Tunco / Sunzal",             tiempo:"≈ 40 min", precio:"" },
-  { destino:"El Zonte / Playa San Blas",                   tiempo:"≈ 1 h",    precio:"" },
-  { destino:"Costa del Sol / Playa Esteron",               tiempo:"≈ 25 min", precio:"" },
-  { destino:"Santa Ana / Chalchuapa",                      tiempo:"≈ 1 h 40", precio:"" },
-  { destino:"Ruta de las Flores (Juayúa, Apaneca, Ataco)", tiempo:"≈ 2 h",    precio:"" },
-  { destino:"Suchitoto",                                    tiempo:"≈ 1 h 30", precio:"" }
+  { destino:"San Salvador (Centro / Zona Rosa / Escalón)", tiempo:"≈ 45 min", precio:"40" },
+  { destino:"Santa Tecla / Antiguo Cuscatlán",             tiempo:"≈ 40 min", precio:"40" },
+  { destino:"La Libertad / El Tunco / Sunzal",             tiempo:"≈ 40 min", precio:"45" },
+  { destino:"El Zonte / Playa San Blas",                   tiempo:"≈ 1 h",    precio:"60" },
+  { destino:"Costa del Sol / Playa Esteron",               tiempo:"≈ 25 min", precio:"35" },
+  { destino:"Santa Ana / Chalchuapa",                      tiempo:"≈ 1 h 40", precio:"80" },
+  { destino:"Suchitoto",                                    tiempo:"≈ 1 h 30", precio:"75" }
 ];
 
 // Tours. Para la foto: guarda la imagen en la carpeta "fotos" con el nombre indicado en "foto".
@@ -168,21 +167,26 @@ const TOURS = [
     desc:"Juayúa, Apaneca, Ataco y Salcoatitán: pueblos coloridos, murales, café, gastronomía y feria de comida.",
     duracion:"≈ 10 h", dificultad:"Fácil", incluye:"Transporte · Guía", tarifas:[150,100,85,75], precio:"", c1:"#f08a24", c2:"#e8832a" },
   { icono:"🏙️", nombre:"Tour Metropolitano San Salvador", foto:wm("Catedral Metropolitana de San Salvador, El Salvador.jpg"),
-    desc:"Catedral Metropolitana, Palacio Nacional, Teatro Nacional, Plaza Gerardo Barrios, Monumento al Salvador del Mundo y más.",
-    duracion:"≈ 4–5 h", dificultad:"Fácil", incluye:"Transporte · Guía", precio:"", c1:"#1b6ca8", c2:"#0d3152" },
+    desc:"Catedral Metropolitana, Palacio Nacional, Teatro Nacional, Plaza Gerardo Barrios, Monumento al Salvador del Mundo y más. Opcional, a petición: museos y mercados.",
+    duracion:"≈ 4–5 h", dificultad:"Fácil", incluye:"Transporte · Guía", tarifas:[110,75,65,55], noEntradas:true, precio:"", c1:"#1b6ca8", c2:"#0d3152" },
+  { icono:"🌄", nombre:"Volcán de San Salvador y Puerta del Diablo", foto:wm("Boquerón crater.jpg"),
+    desc:"Parque Nacional El Boquerón, en la cima del volcán de San Salvador, con su cráter y el cono Boqueroncito, y la Puerta del Diablo, en Panchimalco, con miradores y vistas del valle.",
+    duracion:"≈ 5–6 h", dificultad:"Fácil", incluye:"Transporte · Guía", tarifas:[100,70,60,50], noEntradas:true, precio:"", c1:"#0d3152", c2:"#1b6ca8" },
   { icono:"🏺", nombre:"Ruta Maya: Joya de Cerén, San Andrés y Tazumal", foto:wm("ES Tazumal 06 2011 2280.jpg"),
     desc:"Recorrido por tres sitios arqueológicos mayas: Joya de Cerén (Patrimonio de la Humanidad), la pirámide de San Andrés y el Tazumal en Chalchuapa.",
     duracion:"≈ 7–8 h", dificultad:"Fácil", incluye:"Transporte · Guía", tarifas:[160,110,95,85], noEntradas:true, precio:"", c1:"#0d3152", c2:"#f08a24" },
   { icono:"🏖️", nombre:"Playas: El Tunco, El Zonte y Surf City", foto:wm("Tunco.jpg"),
     desc:"Día de sol y surf en la Ruta Surf City: El Tunco, Sunzal, El Zonte. Opción de clases de surf.",
-    duracion:"≈ 8 h", dificultad:"Fácil", incluye:"Transporte", precio:"", c1:"#1b6ca8", c2:"#f08a24" },
+    duracion:"≈ 8 h", dificultad:"Fácil", incluye:"Transporte", tarifas:[130,90,75,65], noEntradas:true, precio:"", c1:"#1b6ca8", c2:"#f08a24" },
   { icono:"🎨", nombre:"Suchitoto, pueblo colonial", foto:wm("Iglesia Santa Lucía de Suchitoto.JPG"),
     desc:"Calles empedradas, arte, el lago Suchitlán y la cascada Los Tercios. Un encanto colonial.",
-    duracion:"≈ 8 h", dificultad:"Fácil", incluye:"Transporte · Guía", precio:"", c1:"#f08a24", c2:"#17497a" }
+    duracion:"≈ 8 h", dificultad:"Fácil", incluye:"Transporte · Guía", tarifas:[140,95,80,70], noEntradas:true, precio:"", c1:"#f08a24", c2:"#17497a" }
 ];
 
 // Galería: coloca tus fotos en "fotos/" con estos nombres (puedes agregar o quitar líneas).
 const GALERIA = [
+  wm("Boquerón crater.jpg"),
+  wm("Puerta Del Diablo, San Salvador, El Salvador, January 2012.jpg"),
   wm("Teatro Nacional, San Salvador.jpg"),
   wm("Palacio Nacional de El Salvador (San Salvador).jpg"),
   wm("Monumento al Divino Salvador del Mundo en El Salvador.jpg"),
@@ -306,8 +310,8 @@ es:{ md:"Traslados privados desde el aeropuerto de El Salvador (SAL) y tours gui
  hero_p:"Traslados desde y hacia el Aeropuerto Internacional y tours guiados a los lugares más lindos del país.",
  hero_wa:"Escríbenos por WhatsApp", hero_to:"Ver tours",
  p1:"Te esperamos en el aeropuerto", p2:"Vehículos cómodos y con A/C", p3:"Seguimiento de tu vuelo", p4:"Aceptamos tarjeta y Bitcoin", p5:"Atención en español e inglés",
- tr_h:"Aeropuerto ⇄ tu destino", tr_l:"Servicio puerta a puerta desde el Aeropuerto Internacional de El Salvador (SAL) hacia tu hotel o dirección, y de regreso. Todos los trayectos son de <b>ida y vuelta</b>.",
- tr_n:"* Tiempos aproximados, pueden variar según el tráfico. Precios por vehículo, no por persona. ¿No ves tu destino? Escríbenos y lo cotizamos.",
+ tr_h:"Aeropuerto ⇄ tu destino", tr_l:"Servicio puerta a puerta desde el Aeropuerto Internacional de El Salvador (SAL) hacia tu hotel o dirección, y también de tu hotel al aeropuerto. Cada precio es por <b>un solo trayecto</b>: si necesitas ida y vuelta, se reservan dos trayectos.",
+ tr_n:"* Tiempos aproximados, pueden variar según el tráfico. Precios por vehículo (no por persona) y por trayecto. ¿No ves tu destino? Escríbenos y lo cotizamos.",
  to_h:"Conoce lo mejor de El Salvador", to_l:"Tours privados con transporte y guía. Podemos adaptar el itinerario a tu grupo.",
  ga_h:"Momentos en El Salvador", ga_l:"Un vistazo a los lugares que visitarás.",
  pa_t:"Formas de pago", pa_h:"Paga como prefieras", pa_c:"Tarjeta de crédito y débito", pa_cs:"Visa y Mastercard", pa_bs:"Pago en criptomoneda aceptado",
@@ -315,7 +319,8 @@ es:{ md:"Traslados privados desde el aeropuerto de El Salvador (SAL) y tours gui
  f_n:"Nombre", f_s:"Servicio", f_d:"Fecha", f_p:"Personas", f_e:"Número de vuelo / hotel o dirección (opcional)", f_go:"Enviar por WhatsApp",
  credit:"Fotos: Wikimedia Commons (licencias Creative Commons). Autores en commons.wikimedia.org",
  pp:"por persona", tiers:"Por persona según el grupo", noent:"Entradas no incluidas", ppl1:"persona", ppln:"personas",
- both:"⇄ Ida y vuelta", fromto:"Desde / hacia el aeropuerto", from:"Desde", ask:"Consultar precio", book:"Reservar", og_tr:"Traslados", og_to:"Tours", pt:"Traslado", pto:"Tour",
+ trip:"por vehículo",
+ both:"Un solo trayecto", fromto:"Desde / hacia el aeropuerto", from:"Desde", ask:"Consultar precio", book:"Reservar", og_tr:"Traslados", og_to:"Tours", pt:"Traslado", pto:"Tour",
  dif:{Moderada:"Moderada","Fácil":"Fácil"}, inc:{},
  w_hi:"Hola, quisiera información sobre traslados y tours.", w_tour:"Hola, me interesa el tour: ", w_q:"Hola, quiero cotizar:", w_s:"Servicio", w_n:"Nombre", w_d:"Fecha", w_p:"Personas", w_f:"Vuelo/Dirección", w_tbd:"por definir" },
 en:{ md:"Private airport transfers (SAL) and guided tours in El Salvador: San Salvador, El Tunco, Santa Ana Volcano, Ruta de las Flores, Suchitoto. Traslados del aeropuerto y tours privados.", t:"Transfers & Tours in El Salvador", nav_tr:"Transfers", nav_to:"Tours", nav_ga:"Gallery", nav_re:"Book now",
@@ -323,8 +328,8 @@ en:{ md:"Private airport transfers (SAL) and guided tours in El Salvador: San Sa
  hero_p:"Transfers to and from the International Airport and guided tours to the most beautiful places in the country.",
  hero_wa:"Message us on WhatsApp", hero_to:"See tours",
  p1:"We meet you at the airport", p2:"Comfortable, air-conditioned vehicles", p3:"Flight tracking", p4:"We accept cards and Bitcoin", p5:"Service in Spanish and English",
- tr_h:"Airport ⇄ your destination", tr_l:"Door-to-door service from El Salvador International Airport (SAL) to your hotel or address, and back. All trips are <b>round trip</b>.",
- tr_n:"* Approximate times; they may vary with traffic. Prices per vehicle, not per person. Don't see your destination? Message us and we'll quote it.",
+ tr_h:"Airport ⇄ your destination", tr_l:"Door-to-door service from El Salvador International Airport (SAL) to your hotel or address, and from your hotel back to the airport. Each price is for <b>one way</b>: if you need a round trip, you book two trips.",
+ tr_n:"* Approximate times; they may vary with traffic. Prices are per vehicle (not per person) and per one-way trip. Don't see your destination? Message us and we'll quote it.",
  to_h:"Discover the best of El Salvador", to_l:"Private tours with transportation and guide. We can adapt the itinerary to your group.",
  ga_h:"Moments in El Salvador", ga_l:"A glimpse of the places you will visit.",
  pa_t:"Payment methods", pa_h:"Pay the way you prefer", pa_c:"Credit and debit card", pa_cs:"Visa and Mastercard", pa_bs:"Cryptocurrency payments accepted",
@@ -332,7 +337,8 @@ en:{ md:"Private airport transfers (SAL) and guided tours in El Salvador: San Sa
  f_n:"Name", f_s:"Service", f_d:"Date", f_p:"Guests", f_e:"Flight number / hotel or address (optional)", f_go:"Send via WhatsApp",
  credit:"Photos: Wikimedia Commons (Creative Commons licenses). Authors at commons.wikimedia.org",
  pp:"per person", tiers:"Per person by group size", noent:"Entrance fees not included", ppl1:"person", ppln:"people",
- both:"⇄ Round trip", fromto:"To / from the airport", from:"From", ask:"Ask for price", book:"Book", og_tr:"Transfers", og_to:"Tours", pt:"Transfer", pto:"Tour",
+ trip:"per vehicle",
+ both:"One way", fromto:"To / from the airport", from:"From", ask:"Ask for price", book:"Book", og_tr:"Transfers", og_to:"Tours", pt:"Transfer", pto:"Tour",
  dif:{Moderada:"Moderate","Fácil":"Easy"}, inc:{"Transporte":"Transportation","Guía":"Guide","Entrada al parque":"Park entrance","Entradas":"Entrance fees"},
  w_hi:"Hello, I would like information about transfers and tours.", w_tour:"Hello, I'm interested in the tour: ", w_q:"Hello, I'd like a quote for:", w_s:"Service", w_n:"Name", w_d:"Date", w_p:"Guests", w_f:"Flight/Address", w_tbd:"to be defined" },
 fr:{ md:"Transferts privés depuis l'aéroport du Salvador (SAL) et tours guidés : San Salvador, El Tunco, volcan de Santa Ana, Route des Fleurs, Suchitoto et lac Coatepeque.", t:"Transferts et Tours au Salvador", nav_tr:"Transferts", nav_to:"Tours", nav_ga:"Galerie", nav_re:"Réserver",
@@ -340,8 +346,8 @@ fr:{ md:"Transferts privés depuis l'aéroport du Salvador (SAL) et tours guidé
  hero_p:"Transferts depuis et vers l'aéroport international et visites guidées des plus beaux endroits du pays.",
  hero_wa:"Écrivez-nous sur WhatsApp", hero_to:"Voir les tours",
  p1:"Nous vous attendons à l'aéroport", p2:"Véhicules confortables et climatisés", p3:"Suivi de votre vol", p4:"Carte bancaire et Bitcoin acceptés", p5:"Service en espagnol et en anglais",
- tr_h:"Aéroport ⇄ votre destination", tr_l:"Service porte à porte depuis l'aéroport international d'El Salvador (SAL) jusqu'à votre hôtel ou adresse, et retour. Tous les trajets sont en <b>aller-retour</b>.",
- tr_n:"* Durées approximatives, pouvant varier selon la circulation. Prix par véhicule, et non par personne. Vous ne voyez pas votre destination ? Écrivez-nous et nous établirons un devis.",
+ tr_h:"Aéroport ⇄ votre destination", tr_l:"Service porte à porte depuis l'aéroport international d'El Salvador (SAL) jusqu'à votre hôtel ou adresse, et de votre hôtel à l'aéroport. Chaque prix est pour <b>un seul trajet</b> : pour un aller-retour, il faut réserver deux trajets.",
+ tr_n:"* Durées approximatives, pouvant varier selon la circulation. Prix par véhicule (et non par personne) et par trajet. Vous ne voyez pas votre destination ? Écrivez-nous et nous établirons un devis.",
  to_h:"Découvrez le meilleur du Salvador", to_l:"Tours privés avec transport et guide. Nous pouvons adapter l'itinéraire à votre groupe.",
  ga_h:"Moments au Salvador", ga_l:"Un aperçu des lieux que vous visiterez.",
  pa_t:"Moyens de paiement", pa_h:"Payez comme vous préférez", pa_c:"Carte de crédit et de débit", pa_cs:"Visa et Mastercard", pa_bs:"Paiement en cryptomonnaie accepté",
@@ -349,7 +355,8 @@ fr:{ md:"Transferts privés depuis l'aéroport du Salvador (SAL) et tours guidé
  f_n:"Nom", f_s:"Service", f_d:"Date", f_p:"Personnes", f_e:"Numéro de vol / hôtel ou adresse (facultatif)", f_go:"Envoyer par WhatsApp",
  credit:"Photos : Wikimedia Commons (licences Creative Commons). Auteurs sur commons.wikimedia.org",
  pp:"par personne", tiers:"Par personne selon la taille du groupe", noent:"Entrées non incluses", ppl1:"personne", ppln:"personnes",
- both:"⇄ Aller-retour", fromto:"Depuis / vers l'aéroport", from:"À partir de", ask:"Prix sur demande", book:"Réserver", og_tr:"Transferts", og_to:"Tours", pt:"Transfert", pto:"Tour",
+ trip:"par véhicule",
+ both:"Un seul trajet", fromto:"Depuis / vers l'aéroport", from:"À partir de", ask:"Prix sur demande", book:"Réserver", og_tr:"Transferts", og_to:"Tours", pt:"Transfert", pto:"Tour",
  dif:{Moderada:"Modérée","Fácil":"Facile"}, inc:{"Transporte":"Transport","Guía":"Guide","Entrada al parque":"Entrée du parc","Entradas":"Entrées"},
  w_hi:"Bonjour, je souhaiterais des informations sur les transferts et les tours.", w_tour:"Bonjour, le tour suivant m'intéresse : ", w_q:"Bonjour, je souhaite un devis pour :", w_s:"Service", w_n:"Nom", w_d:"Date", w_p:"Personnes", w_f:"Vol/Adresse", w_tbd:"à définir" },
 pt:{ md:"Traslados privados do aeroporto de El Salvador (SAL) e tours guiados: San Salvador, El Tunco, Vulcão de Santa Ana, Rota das Flores, Suchitoto e Lago Coatepeque.", t:"Traslados e Tours em El Salvador", nav_tr:"Traslados", nav_to:"Tours", nav_ga:"Galeria", nav_re:"Reservar",
@@ -357,8 +364,8 @@ pt:{ md:"Traslados privados do aeroporto de El Salvador (SAL) e tours guiados: S
  hero_p:"Traslados de e para o Aeroporto Internacional e passeios guiados pelos lugares mais bonitos do país.",
  hero_wa:"Fale conosco no WhatsApp", hero_to:"Ver tours",
  p1:"Esperamos você no aeroporto", p2:"Veículos confortáveis e com ar-condicionado", p3:"Acompanhamento do seu voo", p4:"Aceitamos cartão e Bitcoin", p5:"Atendimento em espanhol e inglês",
- tr_h:"Aeroporto ⇄ seu destino", tr_l:"Serviço porta a porta do Aeroporto Internacional de El Salvador (SAL) até o seu hotel ou endereço, e de volta. Todos os trajetos são de <b>ida e volta</b>.",
- tr_n:"* Tempos aproximados, podem variar conforme o trânsito. Preços por veículo, não por pessoa. Não encontrou seu destino? Escreva para nós e faremos um orçamento.",
+ tr_h:"Aeroporto ⇄ seu destino", tr_l:"Serviço porta a porta do Aeroporto Internacional de El Salvador (SAL) até o seu hotel ou endereço, e do hotel até o aeroporto. Cada preço é para <b>um único trajeto</b>: se precisar de ida e volta, são reservados dois trajetos.",
+ tr_n:"* Tempos aproximados, podem variar conforme o trânsito. Preços por veículo (não por pessoa) e por trajeto. Não encontrou seu destino? Escreva para nós e faremos um orçamento.",
  to_h:"Conheça o melhor de El Salvador", to_l:"Tours privados com transporte e guia. Podemos adaptar o roteiro ao seu grupo.",
  ga_h:"Momentos em El Salvador", ga_l:"Uma amostra dos lugares que você vai visitar.",
  pa_t:"Formas de pagamento", pa_h:"Pague como preferir", pa_c:"Cartão de crédito e débito", pa_cs:"Visa e Mastercard", pa_bs:"Pagamento em criptomoeda aceito",
@@ -366,35 +373,39 @@ pt:{ md:"Traslados privados do aeroporto de El Salvador (SAL) e tours guiados: S
  f_n:"Nome", f_s:"Serviço", f_d:"Data", f_p:"Pessoas", f_e:"Número do voo / hotel ou endereço (opcional)", f_go:"Enviar pelo WhatsApp",
  credit:"Fotos: Wikimedia Commons (licenças Creative Commons). Autores em commons.wikimedia.org",
  pp:"por pessoa", tiers:"Por pessoa conforme o grupo", noent:"Ingressos não incluídos", ppl1:"pessoa", ppln:"pessoas",
- both:"⇄ Ida e volta", fromto:"De / para o aeroporto", from:"A partir de", ask:"Consultar preço", book:"Reservar", og_tr:"Traslados", og_to:"Tours", pt:"Traslado", pto:"Tour",
+ trip:"por veículo",
+ both:"Um único trajeto", fromto:"De / para o aeroporto", from:"A partir de", ask:"Consultar preço", book:"Reservar", og_tr:"Traslados", og_to:"Tours", pt:"Traslado", pto:"Tour",
  dif:{Moderada:"Moderada","Fácil":"Fácil"}, inc:{"Transporte":"Transporte","Guía":"Guia","Entrada al parque":"Entrada do parque","Entradas":"Ingressos"},
  w_hi:"Olá, gostaria de informações sobre traslados e tours.", w_tour:"Olá, tenho interesse no tour: ", w_q:"Olá, gostaria de um orçamento:", w_s:"Serviço", w_n:"Nome", w_d:"Data", w_p:"Pessoas", w_f:"Voo/Endereço", w_tbd:"a definir" }
 };
 
 // Traducciones de destinos de traslado (mismo orden que TRASLADOS)
 const TR_N = {
-en:["San Salvador (Downtown / Zona Rosa / Escalón)","Santa Tecla / Antiguo Cuscatlán","La Libertad / El Tunco / Sunzal","El Zonte / San Blas Beach","Costa del Sol / Esterón Beach","Santa Ana / Chalchuapa","Flower Route (Juayúa, Apaneca, Ataco)","Suchitoto"],
-fr:["San Salvador (Centre / Zona Rosa / Escalón)","Santa Tecla / Antiguo Cuscatlán","La Libertad / El Tunco / Sunzal","El Zonte / Plage San Blas","Costa del Sol / Plage Esterón","Santa Ana / Chalchuapa","Route des Fleurs (Juayúa, Apaneca, Ataco)","Suchitoto"],
-pt:["San Salvador (Centro / Zona Rosa / Escalón)","Santa Tecla / Antiguo Cuscatlán","La Libertad / El Tunco / Sunzal","El Zonte / Praia San Blas","Costa del Sol / Praia Esterón","Santa Ana / Chalchuapa","Rota das Flores (Juayúa, Apaneca, Ataco)","Suchitoto"]
+en:["San Salvador (Downtown / Zona Rosa / Escalón)","Santa Tecla / Antiguo Cuscatlán","La Libertad / El Tunco / Sunzal","El Zonte / San Blas Beach","Costa del Sol / Esterón Beach","Santa Ana / Chalchuapa","Suchitoto"],
+fr:["San Salvador (Centre / Zona Rosa / Escalón)","Santa Tecla / Antiguo Cuscatlán","La Libertad / El Tunco / Sunzal","El Zonte / Plage San Blas","Costa del Sol / Plage Esterón","Santa Ana / Chalchuapa","Suchitoto"],
+pt:["San Salvador (Centro / Zona Rosa / Escalón)","Santa Tecla / Antiguo Cuscatlán","La Libertad / El Tunco / Sunzal","El Zonte / Praia San Blas","Costa del Sol / Praia Esterón","Santa Ana / Chalchuapa","Suchitoto"]
 };
 
 // Traducciones de tours (mismo orden que TOURS): [nombre, descripción]
 const TO_N = {
 en:[["Santa Ana Volcano and Lake Coatepeque","Guided hike to the Ilamatepec crater and its turquoise lagoon, then a stop at Lake Coatepeque on the way down for lunch, relaxing and enjoying the views."],
  ["Flower Route","Juayúa, Apaneca, Ataco and Salcoatitán: colorful towns, murals, coffee, local cuisine and the food fair."],
- ["San Salvador City Tour","Metropolitan Cathedral, National Palace, National Theater, Gerardo Barrios Plaza, Savior of the World Monument and more."],
+ ["San Salvador City Tour","Metropolitan Cathedral, National Palace, National Theater, Gerardo Barrios Plaza, Savior of the World Monument and more. Optional on request: museums and markets."],
+ ["San Salvador Volcano and Devil's Door","Visit El Boquerón National Park at the top of the San Salvador Volcano, with its crater and the Boqueroncito cone, then Puerta del Diablo in Panchimalco, with lookouts and valley views."],
  ["Maya Route: Joya de Cerén, San Andrés and Tazumal","A tour of three Maya archaeological sites: Joya de Cerén (UNESCO World Heritage), the San Andrés pyramid and Tazumal in Chalchuapa."],
  ["Beaches: El Tunco, El Zonte and Surf City","A day of sun and surf on the Surf City route: El Tunco, Sunzal, El Zonte. Surf lessons available."],
  ["Suchitoto, colonial town","Cobblestone streets, art, Lake Suchitlán and the Los Tercios waterfall. A colonial charm."]],
 fr:[["Volcan de Santa Ana et lac Coatepeque","Randonnée guidée jusqu'au cratère de l'Ilamatepec et son lagon turquoise, puis arrêt au lac Coatepeque en redescendant pour déjeuner, vous détendre et profiter de la vue."],
  ["Route des Fleurs","Juayúa, Apaneca, Ataco et Salcoatitán : villages colorés, fresques, café, gastronomie et foire gourmande."],
- ["Tour métropolitain de San Salvador","Cathédrale métropolitaine, Palais national, Théâtre national, place Gerardo Barrios, monument au Divin Sauveur du Monde et bien plus."],
+ ["Tour métropolitain de San Salvador","Cathédrale métropolitaine, Palais national, Théâtre national, place Gerardo Barrios, monument au Divin Sauveur du Monde et bien plus. En option, sur demande : musées et marchés."],
+ ["Volcan de San Salvador et Porte du Diable","Visite du parc national El Boquerón, au sommet du volcan de San Salvador, avec son cratère et le cône Boqueroncito, puis de la Puerta del Diablo à Panchimalco, avec ses belvédères et sa vue sur la vallée."],
  ["Route Maya : Joya de Cerén, San Andrés et Tazumal","Circuit à travers trois sites archéologiques mayas : Joya de Cerén (patrimoine mondial de l'UNESCO), la pyramide de San Andrés et Tazumal à Chalchuapa."],
  ["Plages : El Tunco, El Zonte et Surf City","Journée de soleil et de surf sur la route Surf City : El Tunco, Sunzal, El Zonte. Cours de surf en option."],
  ["Suchitoto, village colonial","Rues pavées, art, lac Suchitlán et cascade Los Tercios. Un charme colonial."]],
 pt:[["Vulcão de Santa Ana e Lago Coatepeque","Caminhada guiada até a cratera do Ilamatepec e sua lagoa turquesa e, na descida, parada no Lago Coatepeque para almoçar, relaxar e curtir a vista."],
  ["Rota das Flores","Juayúa, Apaneca, Ataco e Salcoatitán: cidades coloridas, murais, café, gastronomia e feira de comidas."],
- ["Tour Metropolitano de San Salvador","Catedral Metropolitana, Palácio Nacional, Teatro Nacional, Praça Gerardo Barrios, Monumento ao Divino Salvador do Mundo e muito mais."],
+ ["Tour Metropolitano de San Salvador","Catedral Metropolitana, Palácio Nacional, Teatro Nacional, Praça Gerardo Barrios, Monumento ao Divino Salvador do Mundo e muito mais. Opcional, sob pedido: museus e mercados."],
+ ["Vulcão de San Salvador e Porta do Diabo","Visita ao Parque Nacional El Boquerón, no topo do vulcão de San Salvador, com sua cratera e o cone Boqueroncito, e depois à Puerta del Diablo, em Panchimalco, com mirantes e vista do vale."],
  ["Rota Maia: Joya de Cerén, San Andrés e Tazumal","Passeio por três sítios arqueológicos maias: Joya de Cerén (Patrimônio Mundial), a pirâmide de San Andrés e Tazumal, em Chalchuapa."],
  ["Praias: El Tunco, El Zonte e Surf City","Dia de sol e surfe na rota Surf City: El Tunco, Sunzal, El Zonte. Opção de aulas de surfe."],
  ["Suchitoto, cidade colonial","Ruas de pedra, arte, o lago Suchitlán e a cachoeira Los Tercios. Um encanto colonial."]]
@@ -447,7 +458,7 @@ function render() {
       <span class="both">${T("both")}</span>
       <h3>${tr_name(t, i)}</h3>
       <div class="meta">${T("fromto")} · ${t.tiempo}</div>
-      <div class="precio">${precio(t.precio)}</div>
+      <div class="precio">${t.precio ? "$" + t.precio + " · " + T("trip") : T("ask")}</div>
     </div>`).join("");
 
   $("listaTours").innerHTML = TOURS.map((t, i) => `
